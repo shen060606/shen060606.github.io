@@ -1,0 +1,737 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>虾皮供应链后端实习生一面凉经 | 乃敢与君绝</title><meta name="author" content="abyssa1"><meta name="copyright" content="abyssa1"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="虾皮供应链后端实习生面经这次面试整体偏应用，主要围绕项目、RAG、MySQL、资产探测和 AI 安全展开，没有现场手撕算法。面试官会顺着回答继续追问，因此除了知道结论，还需要能解释底层原理。 一、面试问题清单1. 个人与项目介绍类 请做一下自我介绍。 你最熟悉哪个项目？它解决了什么问题？ 请介绍 RAG 项目的完整链路，包括文档写入和用户查询两个阶段。 RAG 项目中遇到过一个怎样的具体问题？如何">
+<meta property="og:type" content="article">
+<meta property="og:title" content="虾皮供应链后端实习生一面凉经">
+<meta property="og:url" content="https://blog.abyssa1.cloud/posts/a3546299/index.html">
+<meta property="og:site_name" content="乃敢与君绝">
+<meta property="og:description" content="虾皮供应链后端实习生面经这次面试整体偏应用，主要围绕项目、RAG、MySQL、资产探测和 AI 安全展开，没有现场手撕算法。面试官会顺着回答继续追问，因此除了知道结论，还需要能解释底层原理。 一、面试问题清单1. 个人与项目介绍类 请做一下自我介绍。 你最熟悉哪个项目？它解决了什么问题？ 请介绍 RAG 项目的完整链路，包括文档写入和用户查询两个阶段。 RAG 项目中遇到过一个怎样的具体问题？如何">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.abyssa1.cloud/img/hexo_avator1.jpeg">
+<meta property="article:published_time" content="2026-12-02T11:25:32.000Z">
+<meta property="article:modified_time" content="2026-12-02T11:27:51.148Z">
+<meta property="article:author" content="abyssa1">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.abyssa1.cloud/img/hexo_avator1.jpeg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "虾皮供应链后端实习生一面凉经",
+  "url": "https://blog.abyssa1.cloud/posts/a3546299/",
+  "image": "https://blog.abyssa1.cloud/img/hexo_avator1.jpeg",
+  "datePublished": "2026-12-02T11:25:32.000Z",
+  "dateModified": "2026-12-02T11:27:51.148Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "abyssa1",
+      "url": "https://blog.abyssa1.cloud"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://blog.abyssa1.cloud/posts/a3546299/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: abyssa1","link":"链接: ","source":"来源: 乃敢与君绝","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '虾皮供应链后端实习生一面凉经',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/hexo_avator1.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">23</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 目录</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我们</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/background.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/butterfly-icon.png" alt="Logo"><span class="site-name">乃敢与君绝</span></a><a class="nav-page-title" href="/"><span class="site-name">虾皮供应链后端实习生一面凉经</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 目录</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我们</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">虾皮供应链后端实习生一面凉经</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-02T11:25:32.000Z" title="发表于 2026-12-02 19:25:32">2026-12-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-02T11:27:51.148Z" title="更新于 2026-12-02 19:27:51">2026-12-02</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3.9k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>12分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="虾皮供应链后端实习生面经"><a href="#虾皮供应链后端实习生面经" class="headerlink" title="虾皮供应链后端实习生面经"></a>虾皮供应链后端实习生面经</h1><p>这次面试整体偏应用，主要围绕项目、RAG、MySQL、资产探测和 AI 安全展开，没有现场手撕算法。面试官会顺着回答继续追问，因此除了知道结论，还需要能解释底层原理。</p>
+<h2 id="一、面试问题清单"><a href="#一、面试问题清单" class="headerlink" title="一、面试问题清单"></a>一、面试问题清单</h2><h3 id="1-个人与项目介绍类"><a href="#1-个人与项目介绍类" class="headerlink" title="1. 个人与项目介绍类"></a>1. 个人与项目介绍类</h3><ol>
+<li>请做一下自我介绍。</li>
+<li>你最熟悉哪个项目？它解决了什么问题？</li>
+<li>请介绍 RAG 项目的完整链路，包括文档写入和用户查询两个阶段。</li>
+<li>RAG 项目中遇到过一个怎样的具体问题？如何定位和解决？</li>
+<li>扫描器项目面向什么场景？有哪些功能？</li>
+<li>你在项目里如何使用 MySQL？哪些数据放在 MySQL，哪些数据放在向量数据库？</li>
+<li>学校里有哪些专业、实验室或竞赛经历？</li>
+<li>你是如何学习 AI 的？学过哪些框架和协议？</li>
+<li>有没有把 AI 用到日常生活或其他项目中？</li>
+</ol>
+<h3 id="2-RAG-与知识库"><a href="#2-RAG-与知识库" class="headerlink" title="2. RAG 与知识库"></a>2. RAG 与知识库</h3><ol>
+<li>RAG 和 LLM Wiki 有什么区别？</li>
+<li>如何提高 RAG 检索的召回率和召回准确度？</li>
+<li>如果检索不到相关内容，或者模型仍然产生幻觉，应该怎么处理？</li>
+</ol>
+<h3 id="3-资产探测与安全"><a href="#3-资产探测与安全" class="headerlink" title="3. 资产探测与安全"></a>3. 资产探测与安全</h3><ol>
+<li>如果给出一个大型公司的官网，你会如何获取并梳理它的资产？</li>
+</ol>
+<h3 id="4-MySQL、慢查询与索引"><a href="#4-MySQL、慢查询与索引" class="headerlink" title="4. MySQL、慢查询与索引"></a>4. MySQL、慢查询与索引</h3><ol>
+<li>MySQL 事务有哪些隔离级别？分别解决什么问题？</li>
+<li>什么是脏读、不可重复读和幻读？它们有什么区别？</li>
+<li>遇到慢查询，如何发现、定位和验证优化效果？</li>
+<li>给出一条包含 <code>SELECT *</code>、用户条件、日期条件、<code>ORDER BY</code> 和 <code>LIMIT</code> 的 SQL，你会如何优化？</li>
+<li>为什么直接增加 <code>(user_id, created_at)</code> 联合索引，仍然可能无法有效优化 <code>DATE(created_at)</code> 条件？</li>
+<li>为什么对索引列使用函数，可能导致普通索引失效？底层原因是什么？</li>
+<li><code>SELECT *</code> 会带来哪些问题？它是否一定导致索引失效？</li>
+</ol>
+<h3 id="5-AI-发展与安全"><a href="#5-AI-发展与安全" class="headerlink" title="5. AI 发展与安全"></a>5. AI 发展与安全</h3><ol>
+<li>你怎么看待 AI 的发展前景，以及它对程序员工作的影响？</li>
+<li>从信息安全角度看，AI&#x2F;Agent 有哪些安全和权限控制问题？应该如何防护？</li>
+</ol>
+<h3 id="6-反问环节"><a href="#6-反问环节" class="headerlink" title="6. 反问环节"></a>6. 反问环节</h3><ol>
+<li>实习生具体承担什么工作？工作内容和正式员工有什么区别？</li>
+<li>如何看待当前计算机行业招聘环境，以及“AI 取代程序员”的说法？</li>
+<li>后续面试是否还有算法或手撕代码环节？</li>
+</ol>
+<hr>
+<h2 id="二、RAG-与知识库问题"><a href="#二、RAG-与知识库问题" class="headerlink" title="二、RAG 与知识库问题"></a>二、RAG 与知识库问题</h2><h3 id="1-RAG-和-LLM-Wiki-有什么区别？"><a href="#1-RAG-和-LLM-Wiki-有什么区别？" class="headerlink" title="1. RAG 和 LLM Wiki 有什么区别？"></a>1. RAG 和 LLM Wiki 有什么区别？</h3><p>这里按当前常见的 LLM Wiki 含义理解：由大模型把原始资料预先整理成持久化、结构化的 Wiki 页面，并维护摘要、主题页面和页面间的链接。</p>
+<p>二者最核心的区别是：<strong>知识加工发生的时机不同。</strong></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>RAG</th>
+<th>LLM Wiki</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>核心方式</td>
+<td>查询时动态检索原始文档块，再交给模型生成答案</td>
+<td>资料写入或更新时，先由模型把知识编纂成结构化 Wiki 页面</td>
+</tr>
+<tr>
+<td>知识形态</td>
+<td>文档切片及向量索引，上下文通常为本次查询临时拼装</td>
+<td>持久化、可阅读、可维护的主题页面</td>
+</tr>
+<tr>
+<td>主要优势</td>
+<td>适合较大规模、来源分散、需要动态定位证据的文档库</td>
+<td>适合跨来源综合、消歧、建立主题关系和长期知识沉淀</td>
+</tr>
+<tr>
+<td>主要代价</td>
+<td>正确内容可能未被召回，跨片段综合依赖当次检索与生成</td>
+<td>新资料需要重新编纂，还要处理页面更新、矛盾和过期内容</td>
+</tr>
+</tbody></table>
+<p>可以这样概括：</p>
+<blockquote>
+<p>RAG 是“查询时现查原始资料”，LLM Wiki 是“写入时先把资料整理成持续维护的知识页面”。RAG 更关注知识定位和证据召回，LLM Wiki 更关注知识编纂与结构化沉淀。</p>
+</blockquote>
+<p>两者并不互斥。例如 Wiki 规模变大后，可以在 Wiki 页面上再做一层 RAG，避免把全部页面塞入上下文。</p>
+<h3 id="2-如何提高召回率和召回准确度？"><a href="#2-如何提高召回率和召回准确度？" class="headerlink" title="2. 如何提高召回率和召回准确度？"></a>2. 如何提高召回率和召回准确度？</h3><p>首先要区分两个概念：</p>
+<ul>
+<li><strong>召回率</strong>：所有真正相关的文档中，有多少被找出来了。</li>
+<li><strong>排序质量或精确率</strong>：找出来的候选文档中，真正相关的内容有多少、是否排在前面。</li>
+</ul>
+<p>Rerank 主要改善的是排序质量，不能直接等同于提高召回率。如果第一阶段没有召回正确文档，后续重排也无法把它找回来。</p>
+<p>可以从四层优化：</p>
+<ol>
+<li><strong>数据处理</strong>：清洗噪声，优化切分大小和重叠比例，保留标题、来源等元数据。</li>
+<li><strong>召回阶段</strong>：选择适合业务语料的 Embedding 模型，合理增大 TopK，必要时使用“向量检索 + 关键词检索”的混合召回。</li>
+<li><strong>过滤与重排</strong>：按知识库、文档权限和元数据过滤，再用 Rerank 改善候选内容的排序。</li>
+<li><strong>离线评估</strong>：准备带标准答案的数据集，使用 Recall@K、MRR、nDCG 或人工相关性评估，分别验证召回和排序效果，而不是只凭主观体验判断。</li>
+</ol>
+<h3 id="3-检索不到相关内容，或者模型仍然产生幻觉，怎么办？"><a href="#3-检索不到相关内容，或者模型仍然产生幻觉，怎么办？" class="headerlink" title="3. 检索不到相关内容，或者模型仍然产生幻觉，怎么办？"></a>3. 检索不到相关内容，或者模型仍然产生幻觉，怎么办？</h3><p>可以从“检索”和“生成”两端处理：</p>
+<ul>
+<li>设置相关性阈值和无答案策略，证据不足时明确回答“当前知识库没有足够依据”。</li>
+<li>检查文档切分、Embedding、TopK 和过滤条件，必要时进行查询改写或混合检索。</li>
+<li>要求模型只基于给定证据作答，并在回答中附文档或片段引用。</li>
+<li>对高风险答案增加规则校验或人工复核。</li>
+<li>建立固定测试集，持续评估检索命中率、无答案识别和回答正确性。</li>
+</ul>
+<p>“让大模型自己判断”可以作为辅助，但不能替代检索评估和外部约束。</p>
+<h2 id="三、资产探测问题"><a href="#三、资产探测问题" class="headerlink" title="三、资产探测问题"></a>三、资产探测问题</h2><h3 id="给出一个大型公司的官网，如何获取并梳理它的资产？"><a href="#给出一个大型公司的官网，如何获取并梳理它的资产？" class="headerlink" title="给出一个大型公司的官网，如何获取并梳理它的资产？"></a>给出一个大型公司的官网，如何获取并梳理它的资产？</h3><p>首先必须明确：<strong>所有主动探测和测试都应限定在正式授权范围内。</strong></p>
+<p>回答时可以按照下面的顺序展开：</p>
+<ol>
+<li><strong>确认范围</strong>：明确授权域名、IP 段、测试边界、时间窗口及禁止操作。</li>
+<li><strong>被动资产收集</strong>：从主域、子域、DNS 解析、证书透明度日志和公开信息中收集资产线索。</li>
+<li><strong>存活与归属判断</strong>：进行 DNS 解析和 HTTP 探活，识别 CDN，区分业务源站、CDN 节点和第三方服务。</li>
+<li><strong>服务与指纹识别</strong>：在授权范围内识别端口、协议、Web 框架和中间件。</li>
+<li><strong>风险检查</strong>：优先检查暴露面、错误配置和已知漏洞，避免无边界地扩大测试范围。</li>
+<li><strong>形成资产台账</strong>：记录域名、IP、服务、指纹、来源证据、归属和风险等级。</li>
+</ol>
+<p>这道题的重点不是“知道多少攻击技巧”，而是能否给出<strong>有授权意识、有层次、可落地、能形成资产清单</strong>的流程。</p>
+<h2 id="四、MySQL、慢查询与索引问题"><a href="#四、MySQL、慢查询与索引问题" class="headerlink" title="四、MySQL、慢查询与索引问题"></a>四、MySQL、慢查询与索引问题</h2><h3 id="1-脏读、不可重复读和幻读有什么区别？"><a href="#1-脏读、不可重复读和幻读有什么区别？" class="headerlink" title="1. 脏读、不可重复读和幻读有什么区别？"></a>1. 脏读、不可重复读和幻读有什么区别？</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>脏读</td>
+<td>读到了另一个事务尚未提交的修改，对方之后可能回滚</td>
+</tr>
+<tr>
+<td>不可重复读</td>
+<td>同一事务内重复读取同一行，因其他事务已提交的 UPDATE&#x2F;DELETE 而得到不同结果</td>
+</tr>
+<tr>
+<td>幻读</td>
+<td>同一事务内按相同条件做范围查询，因其他事务插入或删除符合条件的行，结果集出现或消失“幻影行”</td>
+</tr>
+</tbody></table>
+<p>最简单的区分方法是：</p>
+<ul>
+<li>脏读关注“读到了<strong>未提交</strong>的数据”。</li>
+<li>不可重复读关注“同一行被修改后，<strong>值变了</strong>”。</li>
+<li>幻读关注“同一范围查询中，<strong>行集合变了</strong>”。</li>
+</ul>
+<h3 id="2-MySQL-的四种隔离级别分别解决什么问题？"><a href="#2-MySQL-的四种隔离级别分别解决什么问题？" class="headerlink" title="2. MySQL 的四种隔离级别分别解决什么问题？"></a>2. MySQL 的四种隔离级别分别解决什么问题？</h3><p>按照 SQL 标准，可以这样理解：</p>
+<table>
+<thead>
+<tr>
+<th>隔离级别</th>
+<th>脏读</th>
+<th>不可重复读</th>
+<th>幻读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读未提交</td>
+<td>可能发生</td>
+<td>可能发生</td>
+<td>可能发生</td>
+</tr>
+<tr>
+<td>读已提交</td>
+<td>避免</td>
+<td>可能发生</td>
+<td>可能发生</td>
+</tr>
+<tr>
+<td>可重复读</td>
+<td>避免</td>
+<td>避免</td>
+<td>标准语义下仍可能发生</td>
+</tr>
+<tr>
+<td>串行化</td>
+<td>避免</td>
+<td>避免</td>
+<td>避免</td>
+</tr>
+</tbody></table>
+<p>MySQL InnoDB 还需要单独说明：默认可重复读隔离级别下，普通快照读依赖 MVCC；当前读在适当条件下通过 Next-Key Lock 防止幻读。因此不能简单回答成“MySQL 只有串行化才能解决幻读”。</p>
+<h3 id="3-遇到慢查询，如何排查？"><a href="#3-遇到慢查询，如何排查？" class="headerlink" title="3. 遇到慢查询，如何排查？"></a>3. 遇到慢查询，如何排查？</h3><p>可以按以下步骤回答：</p>
+<ol>
+<li>通过慢查询日志和监控定位具体 SQL、执行次数及耗时。</li>
+<li>使用 <code>EXPLAIN</code> 查看执行计划，重点关注：<ul>
+<li><code>type</code>：访问类型；</li>
+<li><code>possible_keys</code> 和 <code>key</code>：可能使用及实际使用的索引；</li>
+<li><code>rows</code>：预计扫描行数；</li>
+<li><code>Extra</code>：是否出现额外排序、临时表等信息。</li>
+</ul>
+</li>
+<li>必要时使用 <code>EXPLAIN ANALYZE</code> 查看实际执行行数和耗时。</li>
+<li>检查索引、数据量、锁等待、回表、排序和深分页等因素。</li>
+<li>修改 SQL 或索引后，重新验证执行计划和实际耗时，避免只看“用没用索引”就下结论。</li>
+</ol>
+<h3 id="4-如何优化包含-DATE-函数的慢-SQL？"><a href="#4-如何优化包含-DATE-函数的慢-SQL？" class="headerlink" title="4. 如何优化包含 DATE 函数的慢 SQL？"></a>4. 如何优化包含 DATE 函数的慢 SQL？</h3><p>题目中的关键结构可以简化为：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span></span><br><span class="line"><span class="keyword">FROM</span> orders</span><br><span class="line"><span class="keyword">WHERE</span> user_id <span class="operator">=</span> ?</span><br><span class="line">  <span class="keyword">AND</span> <span class="type">DATE</span>(created_at) <span class="operator">=</span> <span class="string">&#x27;2026-12-02&#x27;</span></span><br><span class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> created_at <span class="keyword">DESC</span></span><br><span class="line">LIMIT <span class="number">20</span>;</span><br></pre></td></tr></table></figure>
+
+<p>一个常见优化方案是建立联合索引，并把日期函数改写成时间范围：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> INDEX idx_orders_user_created <span class="keyword">ON</span> orders(user_id, created_at);</span><br><span class="line"></span><br><span class="line"><span class="keyword">SELECT</span> order_id, user_id, created_at</span><br><span class="line"><span class="keyword">FROM</span> orders</span><br><span class="line"><span class="keyword">WHERE</span> user_id <span class="operator">=</span> ?</span><br><span class="line">  <span class="keyword">AND</span> created_at <span class="operator">&gt;=</span> <span class="string">&#x27;2026-12-02 00:00:00&#x27;</span></span><br><span class="line">  <span class="keyword">AND</span> created_at <span class="operator">&lt;</span>  <span class="string">&#x27;2026-12-03 00:00:00&#x27;</span></span><br><span class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> created_at <span class="keyword">DESC</span></span><br><span class="line">LIMIT <span class="number">20</span>;</span><br></pre></td></tr></table></figure>
+
+<p>这样做有三个目的：</p>
+<ol>
+<li>用 <code>user_id</code> 缩小目标用户的数据范围。</li>
+<li>用 <code>created_at</code> 的左闭右开区间表示“某一天”，让条件能够直接映射到索引键范围。</li>
+<li>只查询必要字段，减少回表和数据传输。</li>
+</ol>
+<p>实际工作中仍需结合原始表结构、排序字段和执行计划判断，不能只凭一条固定规则选择索引。</p>
+<h3 id="5-为什么对索引列使用函数会导致普通索引失效？"><a href="#5-为什么对索引列使用函数会导致普通索引失效？" class="headerlink" title="5. 为什么对索引列使用函数会导致普通索引失效？"></a>5. 为什么对索引列使用函数会导致普通索引失效？</h3><p>核心在于：<strong>普通 B+ 树索引存的是列的原始值及其顺序，不是函数计算后的结果。</strong></p>
+<p>对于下面的范围条件：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">created_at <span class="operator">&gt;=</span> <span class="string">&#x27;2026-12-02 00:00:00&#x27;</span></span><br><span class="line"><span class="keyword">AND</span> created_at <span class="operator">&lt;</span> <span class="string">&#x27;2026-12-03 00:00:00&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>优化器可以把它映射成 B+ 树中明确的起点和终点，从索引中定位并扫描这个范围。</p>
+<p>而下面的条件：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">DATE</span>(created_at) <span class="operator">=</span> <span class="string">&#x27;2026-12-02&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>查询的是“对每行时间值执行函数后的结果”。普通 <code>(user_id, created_at)</code> 索引中没有保存这个结果，优化器也无法直接把表达式映射成原索引上的有序键值范围，因此通常只能逐行计算、再过滤，无法有效利用原索引完成条件定位。</p>
+<p>一句话回答：</p>
+<blockquote>
+<p>对索引列套函数后，查找键已经从原始列值变成了函数表达式，而普通 B+ 树只按原始列值组织，所以优化器通常无法直接利用原索引定位。</p>
+</blockquote>
+<p>也不能把结论绝对化：MySQL 8.0 支持函数索引，也可以通过生成列建立索引，但这需要索引对应特定表达式，不代表原来的普通索引会自动生效。</p>
+<h3 id="6-SELECT-是否会导致索引失效？"><a href="#6-SELECT-是否会导致索引失效？" class="headerlink" title="6. SELECT * 是否会导致索引失效？"></a>6. SELECT * 是否会导致索引失效？</h3><p>不一定。<code>SELECT *</code> 的主要问题是：</p>
+<ul>
+<li>读取和传输不必要的字段；</li>
+<li>增加内存、网络及序列化成本；</li>
+<li>很难形成覆盖索引，通常需要回表读取完整行；</li>
+<li>表中存在大字段时，额外成本更加明显。</li>
+</ul>
+<p>因此应准确表述为：**<code>SELECT *</code> 可能增加回表和传输开销，但不等于索引必然失效。**&#x5728;这道题里，<code>DATE(created_at)</code> 才是影响普通联合索引条件定位的关键因素。</p>
+<h2 id="五、AI-发展与安全问题"><a href="#五、AI-发展与安全问题" class="headerlink" title="五、AI 发展与安全问题"></a>五、AI 发展与安全问题</h2><h3 id="1-如何看待-AI-的前景及其对程序员的影响？"><a href="#1-如何看待-AI-的前景及其对程序员的影响？" class="headerlink" title="1. 如何看待 AI 的前景及其对程序员的影响？"></a>1. 如何看待 AI 的前景及其对程序员的影响？</h3><p>AI 更可能先改变程序员的工作方式，而不是简单地替代所有开发人员。</p>
+<p>重复性编码、样板代码和资料整理会越来越高效，但业务建模、系统设计、数据权限、可靠性、成本控制以及结果验证仍然需要工程师负责。会使用 AI 能提高效率，但如果没有基础知识，就很难判断生成结果是否正确、安全、可维护。</p>
+<p>以供应链场景为例，AI 可以用于需求预测、库存优化、物流异常分析和企业知识问答，但真正落地仍需解决准确率、权限、审计、系统集成和人工兜底问题。</p>
+<h3 id="2-AI-Agent-有哪些安全和权限控制问题？"><a href="#2-AI-Agent-有哪些安全和权限控制问题？" class="headerlink" title="2. AI&#x2F;Agent 有哪些安全和权限控制问题？"></a>2. AI&#x2F;Agent 有哪些安全和权限控制问题？</h3><p>可以从六层回答：</p>
+<ol>
+<li><strong>身份与业务权限</strong>：做好用户认证、服务端鉴权和租户隔离，Agent 不能绕过原有业务权限。</li>
+<li><strong>工具权限</strong>：坚持最小权限，设置工具白名单、参数校验和短期凭证；高风险操作需要人工确认。</li>
+<li><strong>提示词注入</strong>：把文档、网页和工具返回都视为不可信输入，不能允许其中的指令覆盖系统规则或驱动越权工具调用。只依赖 System Prompt 不足以防御。</li>
+<li><strong>数据保护</strong>：敏感信息脱敏、最小化发送、加密存储和密钥隔离，同时明确外部模型服务的数据使用策略。</li>
+<li><strong>执行隔离</strong>：代码和命令执行放在沙箱中，限制文件、网络及系统资源访问。</li>
+<li><strong>审计与追踪</strong>：记录工具调用、权限变化和关键输出，支持定位问题、追责和回滚。</li>
+</ol>
+<p>如果结合多用户 RAG，还要特别强调：<strong>私有文档权限必须由服务端和检索过滤条件强制执行，不能只在 Prompt 中告诉模型“不要泄露”。</strong></p>
+<h2 id="六、总结"><a href="#六、总结" class="headerlink" title="六、总结"></a>六、总结</h2><p>这场面试有几个很明显的特点：</p>
+<ol>
+<li>从项目出发，但会继续追问通用原理，不只是让候选人背项目介绍。</li>
+<li>RAG 不只要会讲“切分、向量化、检索、生成”，还要理解评估指标、无答案策略和新知识架构。</li>
+<li>MySQL 不只要背“索引失效的几种情况”，还要能解释 B+ 树为什么无法直接支持某种查询表达式。</li>
+<li>AI 安全不能只回答提示词注入，还要覆盖身份、工具、数据、执行环境和审计。</li>
+<li>回答场景题时，先给结论，再分点说明，最后补充验证方式，会比边想边答更清晰。</li>
+</ol>
+<h2 id="七、自我感受"><a href="#七、自我感受" class="headerlink" title="七、自我感受"></a>七、自我感受</h2><p>最后记录一下这场面试的感受。面试官人还是挺好的，整体交流过程比较舒服。在我没有答上来或者思路卡住的时候，他也会耐心地给出提示，一步步引导我往下思考，而不是直接打断或者否定，这点让我挺感激的。</p>
+<p>但自己现在的实力确实还比较菜。有些问题只知道一个结论，继续往下追问原理就答不住了；有些知识点平时看着眼熟，真正轮到自己去分析和表达时，才发现掌握得并不扎实。与其把这些问题都归结为紧张，不如承认自己目前确实还有明显的差距。接下来需要把这次暴露出来的 MySQL、RAG 和 AI 安全等问题认真补齐，争取下次不只是“听过、见过”，而是真正能够讲清楚。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.abyssa1.cloud">abyssa1</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.abyssa1.cloud/posts/a3546299/">https://blog.abyssa1.cloud/posts/a3546299/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.abyssa1.cloud" target="_blank">乃敢与君绝</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/hexo_avator1.jpeg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>如果您读文章后有收获，可以打赏我喝咖啡哦～</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechatpay.jpg" target="_blank"><img class="post-qr-code-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/wechatpay.jpg" alt="微信支付"/></a><div class="post-qr-code-desc">微信支付</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/alipay.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/posts/24898be4/" title="gRPC的学习以及简单实现总结"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">gRPC的学习以及简单实现总结</div></div><div class="info-2"><div class="info-item-1">gRPC 的学习以及简单实现总结 本文是我从零系统学习 gRPC（Go 语言）的总结：先按学习路线梳理每个知识点的核心和实现要点，再记录学习过程中遇到的概念疑问。完整可运行代码见 https://github.com/shen060606/go-grpc-study，每个知识点对应一个独立目录。  一、学习路线   小节 主题 代码目录    1 Hello World（一元 RPC） 01-hello/   2 Protobuf 语法 02-protobuf/   3 四种服务类型（流式） 03-streaming/   4 错误处理 04-error/   5 超时 Deadline 05-deadline/   6 Metadata 06-metadata/   7 拦截器 07-interceptor/   8 TLS + 反射 + 健康检查 08-tls/    说明：环境搭建（安装 protoc 和插件）没有代码目录；反射和健康检查因为都是”几行代码就能用”，直接加在了 08-tls/ 的服务端里。  二、各知识点核心与实现要点1. Hello World：一元 RP...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/hexo_avator1.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">abyssa1</div><div class="author-info-description">纵马踏花去，仗剑走天涯</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">23</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/shen060606"><i class="fab fa-github"></i><span>关注我</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这是我的博客</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%99%BE%E7%9A%AE%E4%BE%9B%E5%BA%94%E9%93%BE%E5%90%8E%E7%AB%AF%E5%AE%9E%E4%B9%A0%E7%94%9F%E9%9D%A2%E7%BB%8F"><span class="toc-number">1.</span> <span class="toc-text">虾皮供应链后端实习生面经</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%9D%A2%E8%AF%95%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95"><span class="toc-number">1.1.</span> <span class="toc-text">一、面试问题清单</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%AA%E4%BA%BA%E4%B8%8E%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D%E7%B1%BB"><span class="toc-number">1.1.1.</span> <span class="toc-text">1. 个人与项目介绍类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-RAG-%E4%B8%8E%E7%9F%A5%E8%AF%86%E5%BA%93"><span class="toc-number">1.1.2.</span> <span class="toc-text">2. RAG 与知识库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%B5%84%E4%BA%A7%E6%8E%A2%E6%B5%8B%E4%B8%8E%E5%AE%89%E5%85%A8"><span class="toc-number">1.1.3.</span> <span class="toc-text">3. 资产探测与安全</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-MySQL%E3%80%81%E6%85%A2%E6%9F%A5%E8%AF%A2%E4%B8%8E%E7%B4%A2%E5%BC%95"><span class="toc-number">1.1.4.</span> <span class="toc-text">4. MySQL、慢查询与索引</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-AI-%E5%8F%91%E5%B1%95%E4%B8%8E%E5%AE%89%E5%85%A8"><span class="toc-number">1.1.5.</span> <span class="toc-text">5. AI 发展与安全</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E5%8F%8D%E9%97%AE%E7%8E%AF%E8%8A%82"><span class="toc-number">1.1.6.</span> <span class="toc-text">6. 反问环节</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81RAG-%E4%B8%8E%E7%9F%A5%E8%AF%86%E5%BA%93%E9%97%AE%E9%A2%98"><span class="toc-number">1.2.</span> <span class="toc-text">二、RAG 与知识库问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-RAG-%E5%92%8C-LLM-Wiki-%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="toc-number">1.2.1.</span> <span class="toc-text">1. RAG 和 LLM Wiki 有什么区别？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%A6%82%E4%BD%95%E6%8F%90%E9%AB%98%E5%8F%AC%E5%9B%9E%E7%8E%87%E5%92%8C%E5%8F%AC%E5%9B%9E%E5%87%86%E7%A1%AE%E5%BA%A6%EF%BC%9F"><span class="toc-number">1.2.2.</span> <span class="toc-text">2. 如何提高召回率和召回准确度？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%A3%80%E7%B4%A2%E4%B8%8D%E5%88%B0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9%EF%BC%8C%E6%88%96%E8%80%85%E6%A8%A1%E5%9E%8B%E4%BB%8D%E7%84%B6%E4%BA%A7%E7%94%9F%E5%B9%BB%E8%A7%89%EF%BC%8C%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9F"><span class="toc-number">1.2.3.</span> <span class="toc-text">3. 检索不到相关内容，或者模型仍然产生幻觉，怎么办？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E8%B5%84%E4%BA%A7%E6%8E%A2%E6%B5%8B%E9%97%AE%E9%A2%98"><span class="toc-number">1.3.</span> <span class="toc-text">三、资产探测问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%99%E5%87%BA%E4%B8%80%E4%B8%AA%E5%A4%A7%E5%9E%8B%E5%85%AC%E5%8F%B8%E7%9A%84%E5%AE%98%E7%BD%91%EF%BC%8C%E5%A6%82%E4%BD%95%E8%8E%B7%E5%8F%96%E5%B9%B6%E6%A2%B3%E7%90%86%E5%AE%83%E7%9A%84%E8%B5%84%E4%BA%A7%EF%BC%9F"><span class="toc-number">1.3.1.</span> <span class="toc-text">给出一个大型公司的官网，如何获取并梳理它的资产？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81MySQL%E3%80%81%E6%85%A2%E6%9F%A5%E8%AF%A2%E4%B8%8E%E7%B4%A2%E5%BC%95%E9%97%AE%E9%A2%98"><span class="toc-number">1.4.</span> <span class="toc-text">四、MySQL、慢查询与索引问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%84%8F%E8%AF%BB%E3%80%81%E4%B8%8D%E5%8F%AF%E9%87%8D%E5%A4%8D%E8%AF%BB%E5%92%8C%E5%B9%BB%E8%AF%BB%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="toc-number">1.4.1.</span> <span class="toc-text">1. 脏读、不可重复读和幻读有什么区别？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-MySQL-%E7%9A%84%E5%9B%9B%E7%A7%8D%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB%E5%88%86%E5%88%AB%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98%EF%BC%9F"><span class="toc-number">1.4.2.</span> <span class="toc-text">2. MySQL 的四种隔离级别分别解决什么问题？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%81%87%E5%88%B0%E6%85%A2%E6%9F%A5%E8%AF%A2%EF%BC%8C%E5%A6%82%E4%BD%95%E6%8E%92%E6%9F%A5%EF%BC%9F"><span class="toc-number">1.4.3.</span> <span class="toc-text">3. 遇到慢查询，如何排查？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%A6%82%E4%BD%95%E4%BC%98%E5%8C%96%E5%8C%85%E5%90%AB-DATE-%E5%87%BD%E6%95%B0%E7%9A%84%E6%85%A2-SQL%EF%BC%9F"><span class="toc-number">1.4.4.</span> <span class="toc-text">4. 如何优化包含 DATE 函数的慢 SQL？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%AF%B9%E7%B4%A2%E5%BC%95%E5%88%97%E4%BD%BF%E7%94%A8%E5%87%BD%E6%95%B0%E4%BC%9A%E5%AF%BC%E8%87%B4%E6%99%AE%E9%80%9A%E7%B4%A2%E5%BC%95%E5%A4%B1%E6%95%88%EF%BC%9F"><span class="toc-number">1.4.5.</span> <span class="toc-text">5. 为什么对索引列使用函数会导致普通索引失效？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-SELECT-%E6%98%AF%E5%90%A6%E4%BC%9A%E5%AF%BC%E8%87%B4%E7%B4%A2%E5%BC%95%E5%A4%B1%E6%95%88%EF%BC%9F"><span class="toc-number">1.4.6.</span> <span class="toc-text">6. SELECT * 是否会导致索引失效？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81AI-%E5%8F%91%E5%B1%95%E4%B8%8E%E5%AE%89%E5%85%A8%E9%97%AE%E9%A2%98"><span class="toc-number">1.5.</span> <span class="toc-text">五、AI 发展与安全问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%A6%82%E4%BD%95%E7%9C%8B%E5%BE%85-AI-%E7%9A%84%E5%89%8D%E6%99%AF%E5%8F%8A%E5%85%B6%E5%AF%B9%E7%A8%8B%E5%BA%8F%E5%91%98%E7%9A%84%E5%BD%B1%E5%93%8D%EF%BC%9F"><span class="toc-number">1.5.1.</span> <span class="toc-text">1. 如何看待 AI 的前景及其对程序员的影响？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-AI-Agent-%E6%9C%89%E5%93%AA%E4%BA%9B%E5%AE%89%E5%85%A8%E5%92%8C%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6%E9%97%AE%E9%A2%98%EF%BC%9F"><span class="toc-number">1.5.2.</span> <span class="toc-text">2. AI&#x2F;Agent 有哪些安全和权限控制问题？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%80%BB%E7%BB%93"><span class="toc-number">1.6.</span> <span class="toc-text">六、总结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E8%87%AA%E6%88%91%E6%84%9F%E5%8F%97"><span class="toc-number">1.7.</span> <span class="toc-text">七、自我感受</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/a3546299/" title="虾皮供应链后端实习生一面凉经">虾皮供应链后端实习生一面凉经</a><time datetime="2026-12-02T11:25:32.000Z" title="发表于 2026-12-02 19:25:32">2026-12-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/24898be4/" title="gRPC的学习以及简单实现总结">gRPC的学习以及简单实现总结</a><time datetime="2026-11-23T08:40:14.000Z" title="发表于 2026-11-23 16:40:14">2026-11-23</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/70ab05b8/" title="安徽羚通科技 golang 面经">安徽羚通科技 golang 面经</a><time datetime="2026-11-18T09:00:23.000Z" title="发表于 2026-11-18 17:00:23">2026-11-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/51900766/" title="Redis 缓存穿透、击穿、雪崩：Go 实战与 singleflight 源码解析">Redis 缓存穿透、击穿、雪崩：Go 实战与 singleflight 源码解析</a><time datetime="2026-11-09T13:18:23.000Z" title="发表于 2026-11-09 21:18:23">2026-11-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/2af23362/" title="百度之星初赛补题记录">百度之星初赛补题记录</a><time datetime="2026-09-19T16:00:00.000Z" title="发表于 2026-09-20 00:00:00">2026-09-20</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2020 - 2026 By abyssa1</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div>
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z\d\-\.\+]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(t.test(e.href)||r.test(e.href))&&(e.href=a.dataset.original)})});</script><script>(r=>{r.imageLazyLoadSetting.processImages=t;var a=r.imageLazyLoadSetting.isSPA,o=r.imageLazyLoadSetting.preloadRatio||1,d=i();function i(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(t){(a||t)&&(d=i());for(var e,n=0;n<d.length;n++)0<=(e=(e=d[n]).getBoundingClientRect()).bottom&&0<=e.left&&e.top<=(r.innerHeight*o||document.documentElement.clientHeight*o)&&(()=>{var t,e,a,o,i=d[n];e=function(){d=d.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).dataset.loaded||(t.hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(a=new Image,o=t.getAttribute("data-original"),a.onload=function(){t.src=o,t.removeAttribute("data-original"),t.setAttribute("data-loaded",!0),e&&e()},a.onerror=function(){t.removeAttribute("data-original"),t.setAttribute("data-loaded",!1),t.src=o},t.src!==o&&(a.src=o)))})()}function e(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",e),r.addEventListener("resize",e),r.addEventListener("orientationchange",e)})(this);</script></body></html>
