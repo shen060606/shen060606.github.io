@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>得物社区后端实习 golang 一面凉经 | 乃敢与君绝</title><meta name="author" content="abyssa1"><meta name="copyright" content="abyssa1"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="得物社区日常实习 Golang 面经这次面试主要围绕 Go 并发编程、MySQL 索引、Redis、Agent 与 RAG 展开，整体偏基础与项目应用。面试官会沿着回答继续追问，从“知道怎么用”一路问到“底层为什么这样实现”。 本文先汇总面试问题，再按技术模块给出参考答案。个人背景和自我介绍不展开，反问环节只记录问题。题目根据录音中的回答还原，并非面试官逐字原话。 一、面试问题清单1. 开场与 G">
+<meta property="og:type" content="article">
+<meta property="og:title" content="得物社区后端实习 golang 一面凉经">
+<meta property="og:url" content="https://blog.abyssa1.cloud/posts/6c71a73e/index.html">
+<meta property="og:site_name" content="乃敢与君绝">
+<meta property="og:description" content="得物社区日常实习 Golang 面经这次面试主要围绕 Go 并发编程、MySQL 索引、Redis、Agent 与 RAG 展开，整体偏基础与项目应用。面试官会沿着回答继续追问，从“知道怎么用”一路问到“底层为什么这样实现”。 本文先汇总面试问题，再按技术模块给出参考答案。个人背景和自我介绍不展开，反问环节只记录问题。题目根据录音中的回答还原，并非面试官逐字原话。 一、面试问题清单1. 开场与 G">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.abyssa1.cloud/img/hexo_avator1.jpeg">
+<meta property="article:published_time" content="2026-12-04T12:34:17.000Z">
+<meta property="article:modified_time" content="2026-12-04T12:49:35.647Z">
+<meta property="article:author" content="abyssa1">
+<meta property="article:tag" content="golang">
+<meta property="article:tag" content="面经">
+<meta property="article:tag" content="得物">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.abyssa1.cloud/img/hexo_avator1.jpeg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "得物社区后端实习 golang 一面凉经",
+  "url": "https://blog.abyssa1.cloud/posts/6c71a73e/",
+  "image": "https://blog.abyssa1.cloud/img/hexo_avator1.jpeg",
+  "datePublished": "2026-12-04T12:34:17.000Z",
+  "dateModified": "2026-12-04T12:49:35.647Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "abyssa1",
+      "url": "https://blog.abyssa1.cloud"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://blog.abyssa1.cloud/posts/6c71a73e/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: abyssa1","link":"链接: ","source":"来源: 乃敢与君绝","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '得物社区后端实习 golang 一面凉经',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/hexo_avator1.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 目录</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我们</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/background.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/butterfly-icon.png" alt="Logo"><span class="site-name">乃敢与君绝</span></a><a class="nav-page-title" href="/"><span class="site-name">得物社区后端实习 golang 一面凉经</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 目录</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我们</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">得物社区后端实习 golang 一面凉经</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-04T12:34:17.000Z" title="发表于 2026-12-04 20:34:17">2026-12-04</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-04T12:49:35.647Z" title="更新于 2026-12-04 20:49:35">2026-12-04</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">5.1k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>16分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="得物社区日常实习-Golang-面经"><a href="#得物社区日常实习-Golang-面经" class="headerlink" title="得物社区日常实习 Golang 面经"></a>得物社区日常实习 Golang 面经</h1><p>这次面试主要围绕 Go 并发编程、MySQL 索引、Redis、Agent 与 RAG 展开，整体偏基础与项目应用。面试官会沿着回答继续追问，从“知道怎么用”一路问到“底层为什么这样实现”。</p>
+<p>本文先汇总面试问题，再按技术模块给出参考答案。个人背景和自我介绍不展开，反问环节只记录问题。题目根据录音中的回答还原，并非面试官逐字原话。</p>
+<h2 id="一、面试问题清单"><a href="#一、面试问题清单" class="headerlink" title="一、面试问题清单"></a>一、面试问题清单</h2><h3 id="1-开场与-Go-并发编程"><a href="#1-开场与-Go-并发编程" class="headerlink" title="1. 开场与 Go 并发编程"></a>1. 开场与 Go 并发编程</h3><ol>
+<li>请做一下自我介绍。</li>
+<li>你怎么理解 Go 的并发编程？Go 的并发模型和其他语言有什么区别？</li>
+<li>GMP 模型如何实现负载均衡？工作窃取（Work Stealing）是怎么做的？</li>
+<li>当 Goroutine 或 OS 线程发生阻塞时，GMP 模型会如何处理和调度？</li>
+<li>Go 的 map 使用时有哪些注意点？Key 和 Value 有什么类型限制？是否支持并发读写？</li>
+<li>如何解决 map 并发写的问题？</li>
+<li><code>sync.Map</code> 的底层结构是怎样的？</li>
+<li><code>sync.Map</code> 适合哪些使用场景？</li>
+<li><code>sync.Map</code> 有什么缺点？</li>
+<li>有缓冲 Channel 和无缓冲 Channel 有什么区别？分别适合什么场景？</li>
+<li>Channel 关闭后，从中接收数据会发生什么？如何通过两个返回值判断 Channel 是否已关闭？</li>
+</ol>
+<h3 id="2-MySQL-与索引"><a href="#2-MySQL-与索引" class="headerlink" title="2. MySQL 与索引"></a>2. MySQL 与索引</h3><ol>
+<li><p>InnoDB 为什么使用 B+ 树实现索引？B+ 树有哪些优势？</p>
+</li>
+<li><p>主键索引和二级索引有什么区别？什么是回表和覆盖索引？</p>
+</li>
+<li><p>实际业务中应该如何设计索引？设计后如何验证索引是否有效？</p>
+</li>
+<li><p>对于下面这条查询某一天订单的 SQL，你会如何优化 SQL 和索引？</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span></span><br><span class="line"><span class="keyword">FROM</span> orders</span><br><span class="line"><span class="keyword">WHERE</span> user_id <span class="operator">=</span> ?</span><br><span class="line">  <span class="keyword">AND</span> <span class="type">DATE</span>(created_at) <span class="operator">=</span> <span class="string">&#x27;2026-12-02&#x27;</span></span><br><span class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> created_at <span class="keyword">DESC</span></span><br><span class="line">LIMIT <span class="number">20</span>;</span><br></pre></td></tr></table></figure></li>
+<li><p>把 <code>DATE(created_at)</code> 改写为“当天 00:00 到次日 00:00”的时间范围，只是一种优化方式，而且不够通用。如果换成其他不能直接这样改写的函数或查询场景，通用的优化方法是什么？</p>
+</li>
+</ol>
+<h3 id="3-Redis"><a href="#3-Redis" class="headerlink" title="3. Redis"></a>3. Redis</h3><ol>
+<li>Redis 有哪些常见基础数据类型？你使用过或比较熟悉哪些？</li>
+<li>Redis Hash 的底层实现是什么？适合什么应用场景？</li>
+<li>Redis ZSet 的底层实现是什么？哈希表和跳表分别起什么作用？</li>
+<li>Redis String 的底层结构 SDS 与普通的 C 字符串有什么区别？</li>
+</ol>
+<h3 id="4-Agent-与-RAG"><a href="#4-Agent-与-RAG" class="headerlink" title="4. Agent 与 RAG"></a>4. Agent 与 RAG</h3><ol>
+<li>Agent 有哪些常见的范式？</li>
+<li>ReAct 和 Plan-and-Execute 等常见 Agent 范式有什么区别？分别适合什么场景？</li>
+<li>RAG 处理 Markdown、PDF、TXT 等不同格式的文档时，文档结构和解析方式的差异会如何影响召回效果？应该如何处理并优化？</li>
+<li>你的项目为什么选择 Qdrant？不同向量数据库应该如何选型？</li>
+</ol>
+<h3 id="5-反问环节"><a href="#5-反问环节" class="headerlink" title="5. 反问环节"></a>5. 反问环节</h3><ol>
+<li>这个实习岗位主要负责什么？内容治理中台后端开发具体会完成哪些任务？</li>
+<li>这个岗位主要是业务开发，还是也包含内容检测、运维一类的工作？</li>
+</ol>
+<hr>
+<h2 id="二、问题与参考答案"><a href="#二、问题与参考答案" class="headerlink" title="二、问题与参考答案"></a>二、问题与参考答案</h2><blockquote>
+<p>以下按原问题顺序整理，答案是用于后续复习的参考版本。</p>
+</blockquote>
+<h3 id="1-Go-并发编程"><a href="#1-Go-并发编程" class="headerlink" title="1. Go 并发编程"></a>1. Go 并发编程</h3><h4 id="1-你怎么理解-Go-的并发编程？Go-的并发模型和其他语言有什么区别？"><a href="#1-你怎么理解-Go-的并发编程？Go-的并发模型和其他语言有什么区别？" class="headerlink" title="1. 你怎么理解 Go 的并发编程？Go 的并发模型和其他语言有什么区别？"></a>1. 你怎么理解 Go 的并发编程？Go 的并发模型和其他语言有什么区别？</h4><p>核心是 <strong>Goroutine、GMP 和 Channel</strong>：大量轻量级 Goroutine 由运行时复用到少量 OS 线程上执行，Channel 负责 Goroutine 间的数据传递与同步。相比直接操作 OS 线程，Go 将大部分调度工作交给运行时，但仍需用锁、Channel 等机制避免数据竞争。</p>
+<h4 id="2-GMP-模型如何实现负载均衡？工作窃取（Work-Stealing）是怎么做的？"><a href="#2-GMP-模型如何实现负载均衡？工作窃取（Work-Stealing）是怎么做的？" class="headerlink" title="2. GMP 模型如何实现负载均衡？工作窃取（Work Stealing）是怎么做的？"></a>2. GMP 模型如何实现负载均衡？工作窃取（Work Stealing）是怎么做的？</h4><p>每个 P 有本地运行队列，此外还有全局队列。某个 P 没有任务时，会先从其他任务来源获取 G，再从其他 P 的本地队列窃取一部分任务执行，从而减少空闲和全局锁竞争。</p>
+<h4 id="3-当-Goroutine-或-OS-线程发生阻塞时，GMP-模型会如何处理和调度？"><a href="#3-当-Goroutine-或-OS-线程发生阻塞时，GMP-模型会如何处理和调度？" class="headerlink" title="3. 当 Goroutine 或 OS 线程发生阻塞时，GMP 模型会如何处理和调度？"></a>3. 当 Goroutine 或 OS 线程发生阻塞时，GMP 模型会如何处理和调度？</h4><ul>
+<li>Channel、锁、定时器等阻塞时，当前 G 被挂起，M 继续执行其他 G。</li>
+<li>网络 I&#x2F;O 通常交给网络轮询器，等待的 G 不占用 M。</li>
+<li>阻塞式系统调用可能让 M 一起阻塞，运行时可把 P 分离并交给其他 M，保证队列中的 G 继续运行。</li>
+</ul>
+<h4 id="4-Go-的-map-使用时有哪些注意点？Key-和-Value-有什么类型限制？是否支持并发读写？"><a href="#4-Go-的-map-使用时有哪些注意点？Key-和-Value-有什么类型限制？是否支持并发读写？" class="headerlink" title="4. Go 的 map 使用时有哪些注意点？Key 和 Value 有什么类型限制？是否支持并发读写？"></a>4. Go 的 map 使用时有哪些注意点？Key 和 Value 有什么类型限制？是否支持并发读写？</h4><ul>
+<li>Key 必须可比较，切片、map、函数不能直接作为 Key；Value 可以是任意类型。</li>
+<li>nil map 可以读取，但写入会 panic。</li>
+<li>没有写入者时可以并发读；并发读写或并发写不安全，即使操作不同 Key 也不行。</li>
+</ul>
+<h4 id="5-如何解决-map-并发写的问题？"><a href="#5-如何解决-map-并发写的问题？" class="headerlink" title="5. 如何解决 map 并发写的问题？"></a>5. 如何解决 map 并发写的问题？</h4><p>一般共享状态用 <code>map + Mutex</code>，读多写少可用 <code>map + RWMutex</code>；键集合稳定、读多写少或不同 Goroutine 操作不相交键集合时，可考虑 <code>sync.Map</code>。竞争激烈时还可以使用分片 map，或让一个 Goroutine 独占 map、通过 Channel 接收操作请求。</p>
+<h4 id="6-sync-Map-的底层结构是怎样的？"><a href="#6-sync-Map-的底层结构是怎样的？" class="headerlink" title="6. sync.Map 的底层结构是怎样的？"></a>6. <code>sync.Map</code> 的底层结构是怎样的？</h4><p>先澄清：<code>read</code> 和 <code>dirty</code> 属于 <code>sync.Map</code> 的经典实现，<strong>不是 <code>sync.Mutex</code> 的结构</strong>。<code>Mutex</code> 是互斥锁，<code>sync.Map</code> 只是另外在写路径等场景使用它。</p>
+<p>可以把经典结构简化成下面这样：</p>
+<figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">type</span> Map <span class="keyword">struct</span> &#123;</span><br><span class="line">    mu     sync.Mutex</span><br><span class="line">    read   atomic.Value <span class="comment">// 简化表示：原子保存 readOnly</span></span><br><span class="line">    dirty  <span class="keyword">map</span>[any]*entry</span><br><span class="line">    misses <span class="type">int</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">type</span> readOnly <span class="keyword">struct</span> &#123;</span><br><span class="line">    m       <span class="keyword">map</span>[any]*entry</span><br><span class="line">    amended <span class="type">bool</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">type</span> entry <span class="keyword">struct</span> &#123;</span><br><span class="line">    <span class="comment">// 内部通过原子指针指向 Value，并用特殊状态表示删除等情况</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>所以准确地说：</p>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>本质</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read</code></td>
+<td>原子保存的 <code>readOnly</code> 包装，不直接就是 map</td>
+<td>让读命中时尽量不经过互斥锁</td>
+</tr>
+<tr>
+<td><code>read.m</code></td>
+<td><code>map[any]*entry</code></td>
+<td>保存当前可走快速读路径的数据</td>
+</tr>
+<tr>
+<td><code>dirty</code></td>
+<td><code>map[any]*entry</code></td>
+<td>保存包含新增 Key 的另一份数据，访问通常受 <code>mu</code> 保护</td>
+</tr>
+<tr>
+<td><code>entry</code></td>
+<td>指向实际 Value 的共享节点</td>
+<td>两份 map 可以指向同一个 entry，避免重复保存 Value</td>
+</tr>
+<tr>
+<td><code>amended</code></td>
+<td>布尔标记</td>
+<td>为 true 表示 dirty 中存在 read.m 没有的 Key</td>
+</tr>
+<tr>
+<td><code>misses</code></td>
+<td>计数器</td>
+<td>记录需要回退到 dirty 的读取次数，决定是否提升 dirty</td>
+</tr>
+</tbody></table>
+<p>一次典型流程是：</p>
+<ol>
+<li><strong>读命中 read.m</strong>：原子读取 read，再查其中的 map，通常不需要获取 <code>mu</code>。</li>
+<li><strong>读未命中，且 amended 为 true</strong>：说明 dirty 可能还有 read.m 没有的 Key，需要加锁后查询 dirty，并增加 misses。</li>
+<li><strong>写入新 Key</strong>：通常需要加锁写入 dirty。第一次生成 dirty 时，会从 read.m 复制仍然有效的 entry 指针，再把新 Key 加进去。</li>
+<li><strong>misses 达到条件</strong>：将 dirty 整体提升为新的 read，原来的 dirty 置空。之后读取这些 Key 又可以走快速路径。</li>
+<li><strong>更新或删除已有 Key</strong>：部分操作可以直接对共享 entry 做原子状态修改，部分操作仍需要加锁，所以不能说 sync.Map 所有操作都无锁。</li>
+</ol>
+<p>这里的“只读”主要指 <strong>read.m 这份 map 的结构不在读路径上随意修改</strong>，不代表 entry 指向的 Value 永远不变。两份 map 共享 entry，也是它能用状态切换而不是反复深拷贝全部数据的重要原因。</p>
+<p>这样设计的核心目的，是让“键集合相对稳定、读操作很多”的场景减少全局锁竞争；代价则是新增、删除、读 miss 和 dirty 提升都有额外成本。具体实现会随 Go 版本变化，read&#x2F;dirty 是经典实现和常见面试考点，不是所有版本永远不变的实现承诺。</p>
+<h4 id="7-sync-Map-适合哪些使用场景？"><a href="#7-sync-Map-适合哪些使用场景？" class="headerlink" title="7. sync.Map 适合哪些使用场景？"></a>7. <code>sync.Map</code> 适合哪些使用场景？</h4><p>主要适合<strong>写一次、读多次</strong>，以及<strong>多个 Goroutine 操作不相交键集合</strong>的场景。频繁更新热点 Key 或写入较多时，不一定优于普通 map 加锁，应通过基准测试选择。</p>
+<h4 id="8-sync-Map-有什么缺点？"><a href="#8-sync-Map-有什么缺点？" class="headerlink" title="8. sync.Map 有什么缺点？"></a>8. <code>sync.Map</code> 有什么缺点？</h4><p>Key 和 Value 使用 <code>any</code>，需要类型断言；内部状态和读写路径更复杂，有额外内存与维护成本；读 miss、新增、删除仍可能加锁；也不能直接使用 <code>len</code>。它是特定场景的优化，不是普通 map 的全面替代品。</p>
+<h4 id="9-有缓冲-Channel-和无缓冲-Channel-有什么区别？分别适合什么场景？"><a href="#9-有缓冲-Channel-和无缓冲-Channel-有什么区别？分别适合什么场景？" class="headerlink" title="9. 有缓冲 Channel 和无缓冲 Channel 有什么区别？分别适合什么场景？"></a>9. 有缓冲 Channel 和无缓冲 Channel 有什么区别？分别适合什么场景？</h4><p>无缓冲 Channel 要求发送和接收直接交接，适合握手、同步和完成信号。有缓冲 Channel 带有固定容量队列，缓冲区未满时发送不必等待接收，适合生产者—消费者和短时间削峰；缓冲区满后发送仍会阻塞。</p>
+<h4 id="10-Channel-关闭后，从中接收数据会发生什么？如何通过两个返回值判断-Channel-是否已关闭？"><a href="#10-Channel-关闭后，从中接收数据会发生什么？如何通过两个返回值判断-Channel-是否已关闭？" class="headerlink" title="10. Channel 关闭后，从中接收数据会发生什么？如何通过两个返回值判断 Channel 是否已关闭？"></a>10. Channel 关闭后，从中接收数据会发生什么？如何通过两个返回值判断 Channel 是否已关闭？</h4><p>使用 <code>v, ok := &lt;-ch</code> 接收：关闭后会先读完缓冲区剩余数据，此时 <code>ok == true</code>；数据读完后返回元素零值且 <code>ok == false</code>。向已关闭 Channel 发送或重复关闭都会 panic，通常由发送方负责关闭。</p>
+<h3 id="2-MySQL-与索引-1"><a href="#2-MySQL-与索引-1" class="headerlink" title="2. MySQL 与索引"></a>2. MySQL 与索引</h3><h4 id="1-InnoDB-为什么使用-B-树实现索引？B-树有哪些优势？"><a href="#1-InnoDB-为什么使用-B-树实现索引？B-树有哪些优势？" class="headerlink" title="1. InnoDB 为什么使用 B+ 树实现索引？B+ 树有哪些优势？"></a>1. InnoDB 为什么使用 B+ 树实现索引？B+ 树有哪些优势？</h4><p>B+ 树分叉多、树高低，能减少磁盘 I&#x2F;O；键有序且叶子页相互链接，既支持等值查询，也适合范围查询、排序和顺序扫描，查询路径也比较稳定。</p>
+<h4 id="2-主键索引和二级索引有什么区别？什么是回表和覆盖索引？"><a href="#2-主键索引和二级索引有什么区别？什么是回表和覆盖索引？" class="headerlink" title="2. 主键索引和二级索引有什么区别？什么是回表和覆盖索引？"></a>2. 主键索引和二级索引有什么区别？什么是回表和覆盖索引？</h4><p>InnoDB 主键索引的叶子记录保存完整行，二级索引保存索引键和主键值。二级索引找到主键后还需读取其他列，就要再查聚簇索引，称为<strong>回表</strong>；查询所需列都能从当前索引获得，则是<strong>覆盖索引</strong>，无需回表。</p>
+<h4 id="3-实际业务中应该如何设计索引？设计后如何验证索引是否有效？"><a href="#3-实际业务中应该如何设计索引？设计后如何验证索引是否有效？" class="headerlink" title="3. 实际业务中应该如何设计索引？设计后如何验证索引是否有效？"></a>3. 实际业务中应该如何设计索引？设计后如何验证索引是否有效？</h4><p>根据真实 SQL 的 WHERE、JOIN、ORDER BY 和 GROUP BY 设计，联合索引考虑最左前缀、等值与范围条件、排序和字段顺序；可用覆盖索引减少回表，但要控制索引数量与宽度。最后通过 <code>EXPLAIN</code>、实际数据量和耗时验证，同时关注写入维护成本。</p>
+<h4 id="4-对于下面这条查询某一天订单的-SQL，你会如何优化-SQL-和索引？"><a href="#4-对于下面这条查询某一天订单的-SQL，你会如何优化-SQL-和索引？" class="headerlink" title="4. 对于下面这条查询某一天订单的 SQL，你会如何优化 SQL 和索引？"></a>4. 对于下面这条查询某一天订单的 SQL，你会如何优化 SQL 和索引？</h4><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span></span><br><span class="line"><span class="keyword">FROM</span> orders</span><br><span class="line"><span class="keyword">WHERE</span> user_id <span class="operator">=</span> ?</span><br><span class="line">  <span class="keyword">AND</span> <span class="type">DATE</span>(created_at) <span class="operator">=</span> <span class="string">&#x27;2026-12-02&#x27;</span></span><br><span class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> created_at <span class="keyword">DESC</span></span><br><span class="line">LIMIT <span class="number">20</span>;</span><br></pre></td></tr></table></figure>
+
+<p>一种常见优化是建立 <code>(user_id, created_at)</code> 联合索引，并把函数条件改写为原始时间列上的左闭右开范围：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> INDEX idx_orders_user_created <span class="keyword">ON</span> orders(user_id, created_at);</span><br><span class="line"></span><br><span class="line"><span class="keyword">SELECT</span> order_id, user_id, created_at</span><br><span class="line"><span class="keyword">FROM</span> orders</span><br><span class="line"><span class="keyword">WHERE</span> user_id <span class="operator">=</span> ?</span><br><span class="line">  <span class="keyword">AND</span> created_at <span class="operator">&gt;=</span> <span class="string">&#x27;2026-12-02 00:00:00&#x27;</span></span><br><span class="line">  <span class="keyword">AND</span> created_at <span class="operator">&lt;</span>  <span class="string">&#x27;2026-12-03 00:00:00&#x27;</span></span><br><span class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> created_at <span class="keyword">DESC</span></span><br><span class="line">LIMIT <span class="number">20</span>;</span><br></pre></td></tr></table></figure>
+
+<p>这样 <code>user_id</code> 负责等值定位，<code>created_at</code> 可以直接映射为 B+ 树中的有序范围。只选择必要字段也能减少回表和传输成本。</p>
+<p><code>SELECT *</code> 本身不等于索引一定失效，但通常无法形成覆盖索引。最终仍要通过执行计划和实际耗时验证。</p>
+<h4 id="5-把-DATE-created-at-改写为“当天-00-00-到次日-00-00”的时间范围，只是一种优化方式，而且不够通用。如果换成其他不能直接这样改写的函数或查询场景，通用的优化方法是什么？"><a href="#5-把-DATE-created-at-改写为“当天-00-00-到次日-00-00”的时间范围，只是一种优化方式，而且不够通用。如果换成其他不能直接这样改写的函数或查询场景，通用的优化方法是什么？" class="headerlink" title="5. 把 DATE(created_at) 改写为“当天 00:00 到次日 00:00”的时间范围，只是一种优化方式，而且不够通用。如果换成其他不能直接这样改写的函数或查询场景，通用的优化方法是什么？"></a>5. 把 <code>DATE(created_at)</code> 改写为“当天 00:00 到次日 00:00”的时间范围，只是一种优化方式，而且不够通用。如果换成其他不能直接这样改写的函数或查询场景，通用的优化方法是什么？</h4><p>这两种说法并不矛盾，先把“函数导致索引失效”说准确：</p>
+<blockquote>
+<p><strong>对已经存在的普通索引列套函数，可能无法使用这棵按原始列值组织的 B+ 树；但可以为某个确定性表达式另外建立函数索引。</strong></p>
+</blockquote>
+<p>例如普通联合索引是：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> INDEX idx_orders_user_created</span><br><span class="line"><span class="keyword">ON</span> orders (user_id, created_at);</span><br></pre></td></tr></table></figure>
+
+<p>假设一行数据中 <code>user_id = 42</code>、<code>created_at = 2026-12-02 15:30:00</code>，普通索引里保存的键可以简单理解为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(42, 2026-12-02 15:30:00)</span><br></pre></td></tr></table></figure>
+
+<p>但查询条件是 <code>DATE(created_at) = &#39;2026-12-02&#39;</code>，查找的是函数计算结果，而不是原始时间值。这棵普通索引里没有单独保存 <code>2026-12-02</code> 这个日期键，所以无法直接按它定位。</p>
+<p>如果另外创建函数索引：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> INDEX idx_orders_user_created_date</span><br><span class="line"><span class="keyword">ON</span> orders (user_id, (<span class="type">DATE</span>(created_at)));</span><br></pre></td></tr></table></figure>
+
+<p>那么新索引保存的键就可以理解为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(42, 2026-12-02)</span><br></pre></td></tr></table></figure>
+
+<p>这时 WHERE 中仍然写 <code>DATE(created_at) = &#39;2026-12-02&#39;</code> 也可以使用索引，因为<strong>查询表达式与函数索引的表达式一致，优化器可以按照这个表达式的结果在 B+ 树里查找</strong>。MySQL 的函数索引底层可以理解为借助隐藏的虚拟生成列实现。</p>
+<p>生成列方案则是把表达式显式变成一列：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">ALTER TABLE</span> orders</span><br><span class="line">  <span class="keyword">ADD</span> <span class="keyword">COLUMN</span> created_date <span class="type">DATE</span></span><br><span class="line">    GENERATED ALWAYS <span class="keyword">AS</span> (<span class="type">DATE</span>(created_at)) VIRTUAL,</span><br><span class="line">  <span class="keyword">ADD</span> INDEX idx_orders_user_created_date (user_id, created_date);</span><br></pre></td></tr></table></figure>
+
+<p>此时查询写 <code>created_date = &#39;2026-12-02&#39;</code>，使用生成列上的普通索引。它和函数索引的共同点是：<strong>都提前把表达式结果组织进索引，区别主要是表达式是否显式暴露成一列。</strong></p>
+<p>需要注意四点：</p>
+<ol>
+<li>查询表达式要与索引表达式匹配。语义相近的另一种写法不保证都能识别，最终用 <code>EXPLAIN</code> 验证。</li>
+<li>只能对允许索引的确定性表达式使用；<code>NOW()</code>、<code>RAND()</code> 这类结果会变化的表达式不能直接套用。</li>
+<li>函数索引也有存储和写入维护成本，不是创建越多越划算。</li>
+<li>能改写成原始列范围时通常仍值得优先考虑，因为普通时间索引还能支持更多时间范围查询；函数索引只针对特定表达式优化。</li>
+</ol>
+<p>因此通用答案可以概括为：<strong>能改写成原始列范围时优先改写；无法改写但表达式确定时，使用函数索引或生成列，把计算结果变成可索引的数据。</strong></p>
+<h3 id="3-Redis-1"><a href="#3-Redis-1" class="headerlink" title="3. Redis"></a>3. Redis</h3><h4 id="1-Redis-有哪些常见基础数据类型？你使用过或比较熟悉哪些？"><a href="#1-Redis-有哪些常见基础数据类型？你使用过或比较熟悉哪些？" class="headerlink" title="1. Redis 有哪些常见基础数据类型？你使用过或比较熟悉哪些？"></a>1. Redis 有哪些常见基础数据类型？你使用过或比较熟悉哪些？</h4><p>常见五种基础类型是 String、List、Hash、Set 和 ZSet，分别适用于单值缓存、列表或简单队列、对象属性、去重与集合运算、排行榜与范围排序。</p>
+<h4 id="2-Redis-Hash-的底层实现是什么？适合什么应用场景？"><a href="#2-Redis-Hash-的底层实现是什么？适合什么应用场景？" class="headerlink" title="2. Redis Hash 的底层实现是什么？适合什么应用场景？"></a>2. Redis Hash 的底层实现是什么？适合什么应用场景？</h4><p>较新 Redis 中，小规模 Hash 通常使用 listpack，超过阈值后转为哈希表；早期版本使用 ziplist。Hash 适合保存用户资料、商品字段等对象属性，可以单独读写某个 field。</p>
+<h4 id="3-Redis-ZSet-的底层实现是什么？哈希表和跳表分别起什么作用？"><a href="#3-Redis-ZSet-的底层实现是什么？哈希表和跳表分别起什么作用？" class="headerlink" title="3. Redis ZSet 的底层实现是什么？哈希表和跳表分别起什么作用？"></a>3. Redis ZSet 的底层实现是什么？哈希表和跳表分别起什么作用？</h4><p>小规模 ZSet 使用 listpack，较大时经典实现是<strong>哈希表 + 跳表</strong>：哈希表负责 member 到 score 的快速映射，跳表维护 score 顺序，支持排名和范围查询。</p>
+<h4 id="4-Redis-String-的底层结构-SDS-与普通的-C-字符串有什么区别？"><a href="#4-Redis-String-的底层结构-SDS-与普通的-C-字符串有什么区别？" class="headerlink" title="4. Redis String 的底层结构 SDS 与普通的 C 字符串有什么区别？"></a>4. Redis String 的底层结构 SDS 与普通的 C 字符串有什么区别？</h4><p>SDS 保存长度和容量等信息，获取长度为 O(1)，支持包含 <code>\0</code> 的二进制数据，并能通过容量检查和空间预分配降低溢出风险、减少重复分配。Redis String 还可能使用 int、embstr、raw 等编码，并非所有场景都只有一种 SDS 形态。</p>
+<h3 id="4-Agent-与-RAG-1"><a href="#4-Agent-与-RAG-1" class="headerlink" title="4. Agent 与 RAG"></a>4. Agent 与 RAG</h3><h4 id="1-Agent-有哪些常见的范式？"><a href="#1-Agent-有哪些常见的范式？" class="headerlink" title="1. Agent 有哪些常见的范式？"></a>1. Agent 有哪些常见的范式？</h4><p>常见有 ReAct、Plan-and-Execute、Router、Orchestrator-Workers 和 Reflection 等。固定、规则明确的流程优先使用确定性工作流，不必强行引入 Agent。</p>
+<h4 id="2-ReAct-和-Plan-and-Execute-等常见-Agent-范式有什么区别？分别适合什么场景？"><a href="#2-ReAct-和-Plan-and-Execute-等常见-Agent-范式有什么区别？分别适合什么场景？" class="headerlink" title="2. ReAct 和 Plan-and-Execute 等常见 Agent 范式有什么区别？分别适合什么场景？"></a>2. ReAct 和 Plan-and-Execute 等常见 Agent 范式有什么区别？分别适合什么场景？</h4><p>ReAct 按“推理—行动—观察”循环，根据工具结果动态决定下一步，适合故障排查、探索式检索等路径不确定的任务。Plan-and-Execute 先制定整体计划再执行，适合步骤明确、存在依赖或可并行子任务的场景。前者更灵活，后者全局结构更清晰，两者也可以组合使用。</p>
+<h4 id="3-RAG-处理-Markdown、PDF、TXT-等不同格式的文档时，文档结构和解析方式的差异会如何影响召回效果？应该如何处理并优化？"><a href="#3-RAG-处理-Markdown、PDF、TXT-等不同格式的文档时，文档结构和解析方式的差异会如何影响召回效果？应该如何处理并优化？" class="headerlink" title="3. RAG 处理 Markdown、PDF、TXT 等不同格式的文档时，文档结构和解析方式的差异会如何影响召回效果？应该如何处理并优化？"></a>3. RAG 处理 Markdown、PDF、TXT 等不同格式的文档时，文档结构和解析方式的差异会如何影响召回效果？应该如何处理并优化？</h4><p>不同格式首先影响的不是相似度算法，而是<strong>进入索引的文本质量</strong>。如果 PDF 解析错行、表格被打散、扫描件没有 OCR，后面的 Embedding 和 Rerank 再好也很难补救。</p>
+<p>可以按下面的顺序处理：</p>
+<ol>
+<li><strong>分格式解析</strong>：Markdown 保留标题层级和代码块；PDF 处理页眉页脚、双栏、表格、图片和扫描件 OCR；TXT 主要处理编码、段落和噪声。</li>
+<li><strong>统一中间结构</strong>：转换成统一的文档模型，同时保留标题路径、页码、来源、文档类型等元数据。</li>
+<li><strong>按结构切分</strong>：优先按标题、段落和语义边界切分，表格和代码块尽量保持完整，再控制块大小与重叠，而不是所有格式都机械地按固定长度切割。</li>
+<li><strong>混合召回</strong>：结合关键词检索和向量检索。关键词检索适合精确术语、型号和编号，向量检索适合语义表达。</li>
+<li><strong>标题与正文加权</strong>：可以把标题命中、正文关键词分数和向量分数作为不同特征，但要先归一化，再通过验证集确定权重，不能随意相加。</li>
+<li><strong>Rerank 与评估</strong>：合并候选后使用 Rerank 精排，并分别评估 PDF、Markdown、TXT 的 Recall@K，定位问题来自解析、切分还是检索。</li>
+</ol>
+<p>例如可以设计：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">最终候选分数 = α × 向量分数 + β × 关键词分数 + γ × 标题匹配分数</span><br></pre></td></tr></table></figure>
+
+<p>这里的权重没有通用固定值，而且不同分数的量纲需要先处理。核心仍然是：<strong>先把不同格式解析成高质量、结构一致的文本，再讨论召回和打分融合。</strong></p>
+<h4 id="4-你的项目为什么选择-Qdrant？不同向量数据库应该如何选型？"><a href="#4-你的项目为什么选择-Qdrant？不同向量数据库应该如何选型？" class="headerlink" title="4. 你的项目为什么选择 Qdrant？不同向量数据库应该如何选型？"></a>4. 你的项目为什么选择 Qdrant？不同向量数据库应该如何选型？</h4><p>Qdrant 部署接入较直接，支持向量检索和 Payload 过滤；Milvus 更偏分布式和大规模场景，运维复杂度也更高；已有 PostgreSQL 时可评估 pgvector；已有搜索基础设施时可考虑 Elasticsearch／OpenSearch。最终应根据数据量、QPS、延迟、过滤需求、扩展性和运维成本测试选型，而不是只按数据量大小判断。</p>
+<h3 id="5-反问环节-1"><a href="#5-反问环节-1" class="headerlink" title="5. 反问环节"></a>5. 反问环节</h3><ol>
+<li>这个实习岗位主要负责什么？内容治理中台后端开发具体会完成哪些任务？</li>
+<li>这个岗位主要是业务开发，还是也包含内容检测、运维一类的工作？</li>
+</ol>
+<h2 id="三、总结"><a href="#三、总结" class="headerlink" title="三、总结"></a>三、总结</h2><p>这场面试的考察范围比较集中，但每个模块都连续追问到底层，而且一开始是让你自己说说对这个概念的整体理解，然后面试官从你的理解的概念里面深挖：</p>
+<ol>
+<li><strong>Go 并发</strong>：除了 Goroutine 和 Channel，还要理解 GMP 的负载均衡与阻塞处理，以及普通 map、<code>RWMutex</code> 和 <code>sync.Map</code> 的适用边界。</li>
+<li><strong>MySQL</strong>：索引题不只是背“最左前缀”和“索引失效场景”，还要理解 B+ 树、回表、覆盖索引，以及范围改写、函数索引和生成列的区别。</li>
+<li><strong>Redis</strong>：回答底层结构时要说明数据规模和版本差异，不能简单记成 Hash 只有一种编码、ZSet 永远是哈希表加跳表。</li>
+<li><strong>Agent</strong>：不同范式没有绝对优劣，ReAct 更偏动态反馈，Plan-and-Execute 更偏全局拆解，关键是能根据任务特点选择。</li>
+<li><strong>RAG</strong>：多格式文档应优先解决解析和切分质量，再讨论关键词与向量混合召回、标题权重和 Rerank；向量数据库选型也不能只用数据量大小判断。</li>
+<li><strong>表达方式</strong>：先给结论，再展开两三点依据，最后补充适用场景或验证方式，会比单纯罗列概念更完整。</li>
+</ol>
+<h3 id="总体感受"><a href="#总体感受" class="headerlink" title="总体感受"></a>总体感受</h3><p>感觉面试官的水平还是不错的，也不会太为难你，当某个地方卡住不会的就换个方向了，自我感觉答的还不错，但是看网上相同岗的面经说答的不错但是也挂了，我觉得我也凉了哈哈</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.abyssa1.cloud">abyssa1</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.abyssa1.cloud/posts/6c71a73e/">https://blog.abyssa1.cloud/posts/6c71a73e/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.abyssa1.cloud" target="_blank">乃敢与君绝</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/golang/">golang</a><a class="post-meta__tags" href="/tags/%E9%9D%A2%E7%BB%8F/">面经</a><a class="post-meta__tags" href="/tags/%E5%BE%97%E7%89%A9/">得物</a></div><div class="post-share"><div class="social-share" data-image="/img/hexo_avator1.jpeg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>如果您读文章后有收获，可以打赏我喝咖啡哦～</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechatpay.jpg" target="_blank"><img class="post-qr-code-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/wechatpay.jpg" alt="微信支付"/></a><div class="post-qr-code-desc">微信支付</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/alipay.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/posts/a3546299/" title="虾皮供应链后端实习生一面凉经"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">虾皮供应链后端实习生一面凉经</div></div><div class="info-2"><div class="info-item-1">虾皮供应链后端实习生面经这次面试整体偏应用，主要围绕项目、RAG、MySQL、资产探测和 AI 安全展开，没有现场手撕算法。面试官会顺着回答继续追问，因此除了知道结论，还需要能解释底层原理。 一、面试问题清单1. 个人与项目介绍类 请做一下自我介绍。 你最熟悉哪个项目？它解决了什么问题？ 请介绍 RAG 项目的完整链路，包括文档写入和用户查询两个阶段。 RAG 项目中遇到过一个怎样的具体问题？如何定位和解决？ 扫描器项目面向什么场景？有哪些功能？ 你在项目里如何使用 MySQL？哪些数据放在 MySQL，哪些数据放在向量数据库？ 学校里有哪些专业、实验室或竞赛经历？ 你是如何学习 AI 的？学过哪些框架和协议？ 有没有把 AI 用到日常生活或其他项目中？  2. RAG 与知识库 RAG 和 LLM Wiki 有什么区别？ 如何提高 RAG 检索的召回率和召回准确度？ 如果检索不到相关内容，或者模型仍然产生幻觉，应该怎么处理？  3. 资产探测与安全 如果给出一个大型公司的官网，你会如何获取并梳理它的资产？  4. MySQL、慢查询与索引 MySQL 事务有哪些隔离级别？分别解...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/70ab05b8/" title="安徽羚通科技 golang 面经"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-18</div><div class="info-item-2">安徽羚通科技 golang 面经</div></div><div class="info-2"><div class="info-item-1">2026-11-17，腾讯会议，约 40 分钟，无手撕。面试官全程问计算机基础和 Go 语言，挖了一点项目 bg：安徽大学信息安全，主 Go，有两个项目（RAG 问答系统、资产扫描器）。  个人情况 自我介绍 现在大几、什么时候毕业 专业课学过什么、什么时候学的 信息安全方向学了什么 什么是跨域 为什么选 Go、怎么走到这个方向 Go 基础掌握到什么程度 除了 Go 还学过什么 Redis 用过吗、到什么程度  Go 语言基础 int 占几个字节 数组能用 == 比较吗 切片能用 == 比较吗 切片的底层结构 切片和数组的区别 表是怎么创建的 更新字段为什么改不动 Go 命名规则、何时用驼峰 JSON 字段命名用什么格式 JSON 怎么解析、标签怎么写  计算机网络 计网学到哪了 OSI 几层、TCP&#x2F;IP 几层 二层有哪些设备 数据链路层负责什么 IP 怎么找到 MAC 网络层负责什么 公网 IP 和内网 IP 的区别 内网怎么访问公网 DNS 解析完整过程 递归查询和迭代查询的区别 127.0.0.1 和 localhost 的区别  项目与工具 端口扫描怎么实现的...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/friend_404.gif" data-original="/img/hexo_avator1.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">abyssa1</div><div class="author-info-description">纵马踏花去，仗剑走天涯</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/shen060606"><i class="fab fa-github"></i><span>关注我</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这是我的博客</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BE%97%E7%89%A9%E7%A4%BE%E5%8C%BA%E6%97%A5%E5%B8%B8%E5%AE%9E%E4%B9%A0-Golang-%E9%9D%A2%E7%BB%8F"><span class="toc-number">1.</span> <span class="toc-text">得物社区日常实习 Golang 面经</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%9D%A2%E8%AF%95%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95"><span class="toc-number">1.1.</span> <span class="toc-text">一、面试问题清单</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%BC%80%E5%9C%BA%E4%B8%8E-Go-%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B"><span class="toc-number">1.1.1.</span> <span class="toc-text">1. 开场与 Go 并发编程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-MySQL-%E4%B8%8E%E7%B4%A2%E5%BC%95"><span class="toc-number">1.1.2.</span> <span class="toc-text">2. MySQL 与索引</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Redis"><span class="toc-number">1.1.3.</span> <span class="toc-text">3. Redis</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Agent-%E4%B8%8E-RAG"><span class="toc-number">1.1.4.</span> <span class="toc-text">4. Agent 与 RAG</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E5%8F%8D%E9%97%AE%E7%8E%AF%E8%8A%82"><span class="toc-number">1.1.5.</span> <span class="toc-text">5. 反问环节</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E9%97%AE%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88"><span class="toc-number">1.2.</span> <span class="toc-text">二、问题与参考答案</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Go-%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B"><span class="toc-number">1.2.1.</span> <span class="toc-text">1. Go 并发编程</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E4%BD%A0%E6%80%8E%E4%B9%88%E7%90%86%E8%A7%A3-Go-%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%EF%BC%9FGo-%E7%9A%84%E5%B9%B6%E5%8F%91%E6%A8%A1%E5%9E%8B%E5%92%8C%E5%85%B6%E4%BB%96%E8%AF%AD%E8%A8%80%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="toc-number">1.2.1.1.</span> <span class="toc-text">1. 你怎么理解 Go 的并发编程？Go 的并发模型和其他语言有什么区别？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-GMP-%E6%A8%A1%E5%9E%8B%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%EF%BC%9F%E5%B7%A5%E4%BD%9C%E7%AA%83%E5%8F%96%EF%BC%88Work-Stealing%EF%BC%89%E6%98%AF%E6%80%8E%E4%B9%88%E5%81%9A%E7%9A%84%EF%BC%9F"><span class="toc-number">1.2.1.2.</span> <span class="toc-text">2. GMP 模型如何实现负载均衡？工作窃取（Work Stealing）是怎么做的？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%BD%93-Goroutine-%E6%88%96-OS-%E7%BA%BF%E7%A8%8B%E5%8F%91%E7%94%9F%E9%98%BB%E5%A1%9E%E6%97%B6%EF%BC%8CGMP-%E6%A8%A1%E5%9E%8B%E4%BC%9A%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E5%92%8C%E8%B0%83%E5%BA%A6%EF%BC%9F"><span class="toc-number">1.2.1.3.</span> <span class="toc-text">3. 当 Goroutine 或 OS 线程发生阻塞时，GMP 模型会如何处理和调度？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-Go-%E7%9A%84-map-%E4%BD%BF%E7%94%A8%E6%97%B6%E6%9C%89%E5%93%AA%E4%BA%9B%E6%B3%A8%E6%84%8F%E7%82%B9%EF%BC%9FKey-%E5%92%8C-Value-%E6%9C%89%E4%BB%80%E4%B9%88%E7%B1%BB%E5%9E%8B%E9%99%90%E5%88%B6%EF%BC%9F%E6%98%AF%E5%90%A6%E6%94%AF%E6%8C%81%E5%B9%B6%E5%8F%91%E8%AF%BB%E5%86%99%EF%BC%9F"><span class="toc-number">1.2.1.4.</span> <span class="toc-text">4. Go 的 map 使用时有哪些注意点？Key 和 Value 有什么类型限制？是否支持并发读写？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E5%A6%82%E4%BD%95%E8%A7%A3%E5%86%B3-map-%E5%B9%B6%E5%8F%91%E5%86%99%E7%9A%84%E9%97%AE%E9%A2%98%EF%BC%9F"><span class="toc-number">1.2.1.5.</span> <span class="toc-text">5. 如何解决 map 并发写的问题？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-sync-Map-%E7%9A%84%E5%BA%95%E5%B1%82%E7%BB%93%E6%9E%84%E6%98%AF%E6%80%8E%E6%A0%B7%E7%9A%84%EF%BC%9F"><span class="toc-number">1.2.1.6.</span> <span class="toc-text">6. sync.Map 的底层结构是怎样的？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#7-sync-Map-%E9%80%82%E5%90%88%E5%93%AA%E4%BA%9B%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9F"><span class="toc-number">1.2.1.7.</span> <span class="toc-text">7. sync.Map 适合哪些使用场景？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-sync-Map-%E6%9C%89%E4%BB%80%E4%B9%88%E7%BC%BA%E7%82%B9%EF%BC%9F"><span class="toc-number">1.2.1.8.</span> <span class="toc-text">8. sync.Map 有什么缺点？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-%E6%9C%89%E7%BC%93%E5%86%B2-Channel-%E5%92%8C%E6%97%A0%E7%BC%93%E5%86%B2-Channel-%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F%E5%88%86%E5%88%AB%E9%80%82%E5%90%88%E4%BB%80%E4%B9%88%E5%9C%BA%E6%99%AF%EF%BC%9F"><span class="toc-number">1.2.1.9.</span> <span class="toc-text">9. 有缓冲 Channel 和无缓冲 Channel 有什么区别？分别适合什么场景？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-Channel-%E5%85%B3%E9%97%AD%E5%90%8E%EF%BC%8C%E4%BB%8E%E4%B8%AD%E6%8E%A5%E6%94%B6%E6%95%B0%E6%8D%AE%E4%BC%9A%E5%8F%91%E7%94%9F%E4%BB%80%E4%B9%88%EF%BC%9F%E5%A6%82%E4%BD%95%E9%80%9A%E8%BF%87%E4%B8%A4%E4%B8%AA%E8%BF%94%E5%9B%9E%E5%80%BC%E5%88%A4%E6%96%AD-Channel-%E6%98%AF%E5%90%A6%E5%B7%B2%E5%85%B3%E9%97%AD%EF%BC%9F"><span class="toc-number">1.2.1.10.</span> <span class="toc-text">10. Channel 关闭后，从中接收数据会发生什么？如何通过两个返回值判断 Channel 是否已关闭？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-MySQL-%E4%B8%8E%E7%B4%A2%E5%BC%95-1"><span class="toc-number">1.2.2.</span> <span class="toc-text">2. MySQL 与索引</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-InnoDB-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%BF%E7%94%A8-B-%E6%A0%91%E5%AE%9E%E7%8E%B0%E7%B4%A2%E5%BC%95%EF%BC%9FB-%E6%A0%91%E6%9C%89%E5%93%AA%E4%BA%9B%E4%BC%98%E5%8A%BF%EF%BC%9F"><span class="toc-number">1.2.2.1.</span> <span class="toc-text">1. InnoDB 为什么使用 B+ 树实现索引？B+ 树有哪些优势？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E4%B8%BB%E9%94%AE%E7%B4%A2%E5%BC%95%E5%92%8C%E4%BA%8C%E7%BA%A7%E7%B4%A2%E5%BC%95%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F%E4%BB%80%E4%B9%88%E6%98%AF%E5%9B%9E%E8%A1%A8%E5%92%8C%E8%A6%86%E7%9B%96%E7%B4%A2%E5%BC%95%EF%BC%9F"><span class="toc-number">1.2.2.2.</span> <span class="toc-text">2. 主键索引和二级索引有什么区别？什么是回表和覆盖索引？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%AE%9E%E9%99%85%E4%B8%9A%E5%8A%A1%E4%B8%AD%E5%BA%94%E8%AF%A5%E5%A6%82%E4%BD%95%E8%AE%BE%E8%AE%A1%E7%B4%A2%E5%BC%95%EF%BC%9F%E8%AE%BE%E8%AE%A1%E5%90%8E%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81%E7%B4%A2%E5%BC%95%E6%98%AF%E5%90%A6%E6%9C%89%E6%95%88%EF%BC%9F"><span class="toc-number">1.2.2.3.</span> <span class="toc-text">3. 实际业务中应该如何设计索引？设计后如何验证索引是否有效？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E5%AF%B9%E4%BA%8E%E4%B8%8B%E9%9D%A2%E8%BF%99%E6%9D%A1%E6%9F%A5%E8%AF%A2%E6%9F%90%E4%B8%80%E5%A4%A9%E8%AE%A2%E5%8D%95%E7%9A%84-SQL%EF%BC%8C%E4%BD%A0%E4%BC%9A%E5%A6%82%E4%BD%95%E4%BC%98%E5%8C%96-SQL-%E5%92%8C%E7%B4%A2%E5%BC%95%EF%BC%9F"><span class="toc-number">1.2.2.4.</span> <span class="toc-text">4. 对于下面这条查询某一天订单的 SQL，你会如何优化 SQL 和索引？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E6%8A%8A-DATE-created-at-%E6%94%B9%E5%86%99%E4%B8%BA%E2%80%9C%E5%BD%93%E5%A4%A9-00-00-%E5%88%B0%E6%AC%A1%E6%97%A5-00-00%E2%80%9D%E7%9A%84%E6%97%B6%E9%97%B4%E8%8C%83%E5%9B%B4%EF%BC%8C%E5%8F%AA%E6%98%AF%E4%B8%80%E7%A7%8D%E4%BC%98%E5%8C%96%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%80%8C%E4%B8%94%E4%B8%8D%E5%A4%9F%E9%80%9A%E7%94%A8%E3%80%82%E5%A6%82%E6%9E%9C%E6%8D%A2%E6%88%90%E5%85%B6%E4%BB%96%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E8%BF%99%E6%A0%B7%E6%94%B9%E5%86%99%E7%9A%84%E5%87%BD%E6%95%B0%E6%88%96%E6%9F%A5%E8%AF%A2%E5%9C%BA%E6%99%AF%EF%BC%8C%E9%80%9A%E7%94%A8%E7%9A%84%E4%BC%98%E5%8C%96%E6%96%B9%E6%B3%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-number">1.2.2.5.</span> <span class="toc-text">5. 把 DATE(created_at) 改写为“当天 00:00 到次日 00:00”的时间范围，只是一种优化方式，而且不够通用。如果换成其他不能直接这样改写的函数或查询场景，通用的优化方法是什么？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Redis-1"><span class="toc-number">1.2.3.</span> <span class="toc-text">3. Redis</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-Redis-%E6%9C%89%E5%93%AA%E4%BA%9B%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%EF%BC%9F%E4%BD%A0%E4%BD%BF%E7%94%A8%E8%BF%87%E6%88%96%E6%AF%94%E8%BE%83%E7%86%9F%E6%82%89%E5%93%AA%E4%BA%9B%EF%BC%9F"><span class="toc-number">1.2.3.1.</span> <span class="toc-text">1. Redis 有哪些常见基础数据类型？你使用过或比较熟悉哪些？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-Redis-Hash-%E7%9A%84%E5%BA%95%E5%B1%82%E5%AE%9E%E7%8E%B0%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F%E9%80%82%E5%90%88%E4%BB%80%E4%B9%88%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9F"><span class="toc-number">1.2.3.2.</span> <span class="toc-text">2. Redis Hash 的底层实现是什么？适合什么应用场景？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-Redis-ZSet-%E7%9A%84%E5%BA%95%E5%B1%82%E5%AE%9E%E7%8E%B0%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F%E5%93%88%E5%B8%8C%E8%A1%A8%E5%92%8C%E8%B7%B3%E8%A1%A8%E5%88%86%E5%88%AB%E8%B5%B7%E4%BB%80%E4%B9%88%E4%BD%9C%E7%94%A8%EF%BC%9F"><span class="toc-number">1.2.3.3.</span> <span class="toc-text">3. Redis ZSet 的底层实现是什么？哈希表和跳表分别起什么作用？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-Redis-String-%E7%9A%84%E5%BA%95%E5%B1%82%E7%BB%93%E6%9E%84-SDS-%E4%B8%8E%E6%99%AE%E9%80%9A%E7%9A%84-C-%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="toc-number">1.2.3.4.</span> <span class="toc-text">4. Redis String 的底层结构 SDS 与普通的 C 字符串有什么区别？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Agent-%E4%B8%8E-RAG-1"><span class="toc-number">1.2.4.</span> <span class="toc-text">4. Agent 与 RAG</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-Agent-%E6%9C%89%E5%93%AA%E4%BA%9B%E5%B8%B8%E8%A7%81%E7%9A%84%E8%8C%83%E5%BC%8F%EF%BC%9F"><span class="toc-number">1.2.4.1.</span> <span class="toc-text">1. Agent 有哪些常见的范式？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-ReAct-%E5%92%8C-Plan-and-Execute-%E7%AD%89%E5%B8%B8%E8%A7%81-Agent-%E8%8C%83%E5%BC%8F%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F%E5%88%86%E5%88%AB%E9%80%82%E5%90%88%E4%BB%80%E4%B9%88%E5%9C%BA%E6%99%AF%EF%BC%9F"><span class="toc-number">1.2.4.2.</span> <span class="toc-text">2. ReAct 和 Plan-and-Execute 等常见 Agent 范式有什么区别？分别适合什么场景？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-RAG-%E5%A4%84%E7%90%86-Markdown%E3%80%81PDF%E3%80%81TXT-%E7%AD%89%E4%B8%8D%E5%90%8C%E6%A0%BC%E5%BC%8F%E7%9A%84%E6%96%87%E6%A1%A3%E6%97%B6%EF%BC%8C%E6%96%87%E6%A1%A3%E7%BB%93%E6%9E%84%E5%92%8C%E8%A7%A3%E6%9E%90%E6%96%B9%E5%BC%8F%E7%9A%84%E5%B7%AE%E5%BC%82%E4%BC%9A%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D%E5%8F%AC%E5%9B%9E%E6%95%88%E6%9E%9C%EF%BC%9F%E5%BA%94%E8%AF%A5%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E5%B9%B6%E4%BC%98%E5%8C%96%EF%BC%9F"><span class="toc-number">1.2.4.3.</span> <span class="toc-text">3. RAG 处理 Markdown、PDF、TXT 等不同格式的文档时，文档结构和解析方式的差异会如何影响召回效果？应该如何处理并优化？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E4%BD%A0%E7%9A%84%E9%A1%B9%E7%9B%AE%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89%E6%8B%A9-Qdrant%EF%BC%9F%E4%B8%8D%E5%90%8C%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E5%BA%94%E8%AF%A5%E5%A6%82%E4%BD%95%E9%80%89%E5%9E%8B%EF%BC%9F"><span class="toc-number">1.2.4.4.</span> <span class="toc-text">4. 你的项目为什么选择 Qdrant？不同向量数据库应该如何选型？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E5%8F%8D%E9%97%AE%E7%8E%AF%E8%8A%82-1"><span class="toc-number">1.2.5.</span> <span class="toc-text">5. 反问环节</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%80%BB%E7%BB%93"><span class="toc-number">1.3.</span> <span class="toc-text">三、总结</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%BB%E4%BD%93%E6%84%9F%E5%8F%97"><span class="toc-number">1.3.1.</span> <span class="toc-text">总体感受</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/6c71a73e/" title="得物社区后端实习 golang 一面凉经">得物社区后端实习 golang 一面凉经</a><time datetime="2026-12-04T12:34:17.000Z" title="发表于 2026-12-04 20:34:17">2026-12-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/a3546299/" title="虾皮供应链后端实习生一面凉经">虾皮供应链后端实习生一面凉经</a><time datetime="2026-12-02T11:25:32.000Z" title="发表于 2026-12-02 19:25:32">2026-12-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/24898be4/" title="gRPC的学习以及简单实现总结">gRPC的学习以及简单实现总结</a><time datetime="2026-11-23T08:40:14.000Z" title="发表于 2026-11-23 16:40:14">2026-11-23</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/70ab05b8/" title="安徽羚通科技 golang 面经">安徽羚通科技 golang 面经</a><time datetime="2026-11-18T09:00:23.000Z" title="发表于 2026-11-18 17:00:23">2026-11-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/51900766/" title="Redis 缓存穿透、击穿、雪崩：Go 实战与 singleflight 源码解析">Redis 缓存穿透、击穿、雪崩：Go 实战与 singleflight 源码解析</a><time datetime="2026-11-09T13:18:23.000Z" title="发表于 2026-11-09 21:18:23">2026-11-09</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2020 - 2026 By abyssa1</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div>
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z\d\-\.\+]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(t.test(e.href)||r.test(e.href))&&(e.href=a.dataset.original)})});</script><script>(r=>{r.imageLazyLoadSetting.processImages=t;var a=r.imageLazyLoadSetting.isSPA,o=r.imageLazyLoadSetting.preloadRatio||1,d=i();function i(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(t){(a||t)&&(d=i());for(var e,n=0;n<d.length;n++)0<=(e=(e=d[n]).getBoundingClientRect()).bottom&&0<=e.left&&e.top<=(r.innerHeight*o||document.documentElement.clientHeight*o)&&(()=>{var t,e,a,o,i=d[n];e=function(){d=d.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).dataset.loaded||(t.hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(a=new Image,o=t.getAttribute("data-original"),a.onload=function(){t.src=o,t.removeAttribute("data-original"),t.setAttribute("data-loaded",!0),e&&e()},a.onerror=function(){t.removeAttribute("data-original"),t.setAttribute("data-loaded",!1),t.src=o},t.src!==o&&(a.src=o)))})()}function e(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",e),r.addEventListener("resize",e),r.addEventListener("orientationchange",e)})(this);</script></body></html>
